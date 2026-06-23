@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Store Pro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0b0b0b;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            backdrop-filter: blur(15px);
+            background: rgba(0, 0, 0, .8);
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #ff3131;
+            text-shadow: 0 0 10px #ff3131, 0 0 30px #ff3131;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff3131;
+        }
+
+        #loginBtn {
+            background: #ff3131;
+            border: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 50px;
+            background: radial-gradient(circle at top left, #ff313122, transparent 30%),
+                        radial-gradient(circle at bottom right, #ff313122, transparent 30%);
+        }
+
+        .hero-content {
+            width: 50%;
+        }
+
+        .hero-content h1 {
+            font-size: 70px;
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px #ff3131;
+        }
+
+        .hero-content p {
+            margin-top: 20px;
+            color: #cccccc;
+            font-size: 18px;
+        }
+
+        .shop-btn {
+            margin-top: 30px;
+            padding: 15px 30px;
+            border: none;
+            background: #ff3131;
+            color: white;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .shop-btn:hover {
+            transform: translateY(-5px);
+        }
+
+        .hero-image img {
+            width: 450px;
+            border-radius: 20px;
+            animation: float 5s infinite ease-in-out;
+            box-shadow: 0 0 30px #ff3131;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* COLLECTIONS */
+        .collections {
+            padding: 80px 10%;
+        }
+
+        .collections h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 40px;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .collection-card {
+            background: #141414;
+            border: 1px solid rgba(255, 255, 255, .1);
+            padding: 40px;
+            border-radius: 20px;
+            transition: .4s;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px #ff3131;
+        }
+
+        /* PRODUCTS */
+        .products {
+            padding: 80px 8%;
+        }
+
+        .products h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 42px;
+        }
+
+        .search-area {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+
+        .search-area input {
+            width: 500px;
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            outline: none;
+            background: #222;
+            color: white;
+        }
+
+        /* PRODUCT GRID */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background: #141414;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: .5s;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .product-card:hover {
+            transform: rotateX(5deg) rotateY(10deg) scale(1.03);
+            box-shadow: 0 0 35px #ff3131;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            padding: 15px;
+        }
+
+        .price {
+            color: #ff3131;
+            font-size: 22px;
+            padding-left: 15px;
+            font-weight: bold;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .product-buttons button {
+            flex: 1;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .wishlist-btn {
+            background: #333;
+            color: white;
+        }
+
+        .cart-btn {
+            background: #ff3131;
+            color: white;
+        }
+
+        .product-buttons button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* CART */
+        .cart-section {
+            padding: 80px 10%;
+        }
+
+        #cartItems {
+            margin-top: 20px;
+            min-height: 100px;
+            background: #141414;
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        #cartItems div {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        #cartItems button {
+            padding: 5px 10px;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        #cartTotal {
+            margin-top: 20px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        #checkoutBtn {
+            margin-top: 20px;
+            background: #ff3131;
+            border: none;
+            padding: 15px 25px;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* LOGIN MODAL */
+        .login-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .85);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .login-box {
+            width: 400px;
+            background: #141414;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #ff3131;
+        }
+
+        .login-box input {
+            width: 100%;
+            margin-top: 15px;
+            padding: 15px;
+            background: #222;
+            border: none;
+            color: white;
+        }
+
+        .login-box button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            background: #ff3131;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* CHECKOUT */
+        .checkout-section {
+            padding: 80px 10%;
+        }
+
+        .checkout-section form {
+            display: grid;
+            gap: 15px;
+            max-width: 600px;
+        }
+
+        .checkout-section input {
+            padding: 15px;
+            background: #222;
+            border: none;
+            color: white;
+        }
+
+        /* PAYMENT */
+        .payment-section {
+            padding: 80px 10%;
+        }
+
+        .payment-section button {
+            margin-right: 15px;
+            padding: 15px 25px;
+            border: none;
+            background: #ff3131;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #080808;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        @media(max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                width: 100%;
+            }
+
+            .hero-content h1 {
+                font-size: 45px;
+            }
+
+            .hero-image img {
+                width: 300px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">MARVEL STORE</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#products">Shop</a></li>
+                <li><a href="#cart">Cart (<span id="cartCount">0</span>)</a></li>
+                <li><a href="#wishlist">Wishlist (<span id="wishlistCount">0</span>)</a></li>
+                <li><button id="loginBtn">Login</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Marvel Luxury Streetwear</h1>
+            <p>Premium Marvel inspired fashion including T-Shirts, Hoodies, and Cargo Pants.</p>
+            <button class="shop-btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+        </div>
+        <div class="hero-image">
+            <img src="images\Screenshot 2026-06-19 131741.png" alt="Marvel Wear">
+        </div>
+    </section>
+
+    <section class="collections" id="collections">
+        <h2>Featured Collections</h2>
+        <div class="collection-grid">
+            <div class="collection-card">
+                <h3>Avengers Collection</h3>
+                <p>Luxury streetwear items inspired by Earth's mightiest heroes.</p>
+            </div>
+            <div class="collection-card">
+                <h3>Spider-Man Collection</h3>
+                <p>Classic web-inspired designs and urban cargos.</p>
+            </div>
+            <div class="collection-card">
+                <h3>X-Men Collection</h3>
+                <p>Retro comic aesthetics with a modern twist.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <h2>Our Products</h2>
+        <div class="search-area">
+            <input type="text" id="searchInput" placeholder="Search Products...">
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="images\project item.webp" alt="Marvel Classic Tee">
+                <h3>Marvel Classic Tee</h3>
+                <div class="price">₹799</div>
+                <div class="product-buttons">
+                    <button class="wishlist-btn">Wishlist</button>
+                    <button class="cart-btn">Add Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images\project.jpg" alt="Captain America Tee">
+                <h3>Captain America Tee</h3>
+                <div class="price">₹999</div>
+                <div class="product-buttons">
+                    <button class="wishlist-btn">Wishlist</button>
+                    <button class="cart-btn">Add Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images\smartmockups_lavgmzp3.jpg.webp" alt="Marvel Logo Hoodie">
+                <h3>Marvel Logo Hoodie</h3>
+                <div class="price">₹1999</div>
+                <div class="product-buttons">
+                    <button class="wishlist-btn">Wishlist</button>
+                    <button class="cart-btn">Add Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images\83aec9c05c9428d72950e091ae06277cfbe06471.avif" alt="Avengers Premium Hoodie">
+                <h3>Avengers Premium Hoodie</h3>
+                <div class="price">₹2299</div>
+                <div class="product-buttons">
+                    <button class="wishlist-btn">Wishlist</button>
+                    <button class="cart-btn">Add Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images\1775450663_9312073.avif" alt="Korean Spider Cargo">
+                <h3>Korean Spider Cargo</h3>
+                <div class="price">₹1799</div>
+                <div class="product-buttons">
+                    <button class="wishlist-btn">Wishlist</button>
+                    <button class="cart-btn">Add Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images\381e5c50-963d-4671-8c47-786252ad51741742988025051-MARVEL-STREET-Men-Jeans-7061742988024198-1.jpg" alt="Marvel White Cargo">
+                <h3>Marvel White Cargo
+                <div class="price">₹1899</div>
+                <div class="product-buttons">
+                    <button class="wishlist-btn">Wishlist</button>
+                    <button class="cart-btn">Add Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images\ca4808b1d6564db5ad6296bd052ac597.webp" alt="Black Utility Cargo">
+                <h3>Black Utility Cargo</h3>
+                <div class="price">₹2099</div>
+                <div class="product-buttons">
+                    <button class="wishlist-btn">Wishlist</button>
+                    <button class="cart-btn">Add Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cart-section" id="cart">
+        <h2>Your Shopping Cart</h2>
+        <div id="cartItems">
+            <p>Cart Empty</p>
+        </div>
+        <div id="cartTotal">Total : ₹0</div>
+        <button id="checkoutBtn">Proceed to Checkout</button>
+    </section>
+
+    <section class="checkout-section" id="checkout">
+        <h2>Checkout Details</h2>
+        <form onsubmit="event.preventDefault();">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="text" placeholder="Shipping Address" required>
+        </form>
+    </section>
+
+    <section class="payment-section" id="payment">
+        <h2>Select Payment Method</h2>
+        <button>Pay via UPI</button>
+        <button>Credit / Debit Card</button>
+        <button>Cash on Delivery</button>
+    </section>
+
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <h2>Login to Marvel Store</h2>
+            <input type="text" placeholder="Username">
+            <input type="password" placeholder="Password">
+            <button onclick="document.getElementById('loginModal').style.display='none'">Login</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Marvel Store Pro. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // LOGIN POPUP
+        const loginBtn = document.getElementById("loginBtn");
+        const loginModal = document.getElementById("loginModal");
+
+        if (loginBtn && loginModal) {
+            loginBtn.addEventListener("click", () => {
+                loginModal.style.display = "flex";
+            });
+
+            window.addEventListener("click", (e) => {
+                if (e.target === loginModal) {
+                    loginModal.style.display = "none";
+                }
+            });
+        }
+
+        // CART LOGIC
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const cartCount = document.getElementById("cartCount");
+        const cartItems = document.getElementById("cartItems");
+        const cartTotal = document.getElementById("cartTotal");
+
+        function updateCart() {
+            if (!cartItems) return;
+
+            cartItems.innerHTML = "";
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = "<p>Cart Empty</p>";
+            }
+
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+                const div = document.createElement("div");
+
+                div.innerHTML = `
+                    <p>
+                        <strong>${item.name}</strong> - ₹${item.price} × ${item.qty}
+                    </p>
+                    <div>
+                        <button onclick="increaseQty(${index})">+</button>
+                        <button onclick="decreaseQty(${index})">-</button>
+                        <button onclick="removeItem(${index})">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(div);
+            });
+
+            if (cartCount) {
+                cartCount.innerText = cart.length;
+            }
+
+            if (cartTotal) {
+                cartTotal.innerHTML = "Total : ₹" + total;
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+        }
+
+        function increaseQty(index) {
+            cart[index].qty++;
+            updateCart();
+        }
+
+        function decreaseQty(index) {
+            if (cart[index].qty > 1) {
+                cart[index].qty--;
+            }
+            updateCart();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // PRODUCT LIST MATCHING HTML OBJECTS
+        const products = [
+            { name: "Marvel Classic Tee", price: 799 },
+            { name: "Captain America Tee", price: 999 },
+            { name: "Marvel Logo Hoodie", price: 1999 },
+            { name: "Avengers Premium Hoodie", price: 2299 },
+            { name: "Korean Spider Cargo", price: 1799 },
+            { name: "Marvel White Cargo", price: 1899 },
+            { name: "Black Utility Cargo", price: 2099 }
+        ];
+
+        // ADD TO CART TRIGGER
+        const cartBtns = document.querySelectorAll(".cart-btn");
+        cartBtns.forEach((btn, index) => {
+            btn.addEventListener("click", () => {
+                const existing = cart.find(item => item.name === products[index].name);
+                if (existing) {
+                    existing.qty++;
+                } else {
+                    cart.push({
+                        name: products[index].name,
+                        price: products[index].price,
+                        qty: 1
+                    });
+                }
+                updateCart();
+                alert(products[index].name + " added to cart!");
+            });
+        });
+
+        // WISHLIST LOGIC
+        let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+        const wishlistBtns = document.querySelectorAll(".wishlist-btn");
+        const wishlistCount = document.getElementById("wishlistCount");
+
+        function updateWishlist() {
+            if (wishlistCount) {
+                wishlistCount.innerText = wishlist.length;
+            }
+            localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        }
+
+        wishlistBtns.forEach((btn, index) => {
+            btn.addEventListener("click", () => {
+                if (!wishlist.includes(products[index].name)) {
+                    wishlist.push(products[index].name);
+                    updateWishlist();
+                    alert(products[index].name + " added to wishlist!");
+                } else {
+                    alert("Already in wishlist");
+                }
+            });
+        });
+
+        // LIVE FILTER SEARCH
+        const searchInput = document.getElementById("searchInput");
+        const cards = document.querySelectorAll(".product-card");
+
+        if (searchInput) {
+            searchInput.addEventListener("keyup", () => {
+                const value = searchInput.value.toLowerCase();
+                cards.forEach((card) => {
+                    const title = card.querySelector("h3").innerText.toLowerCase();
+                    if (title.includes(value)) {
+                        card.style.display = "block";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        }
+
+        // SMOOTH SCROLL CHECKOUT
+        const checkoutBtn = document.getElementById("checkoutBtn");
+        if (checkoutBtn) {
+            checkoutBtn.addEventListener("click", () => {
+                if (cart.length === 0) {
+                    alert("Your cart is empty!");
+                    return;
+                }
+                document.querySelector(".checkout-section").scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+        }
+
+        // SIMULATED PAYMENT
+        const paymentBtns = document.querySelectorAll(".payment-section button");
+        paymentBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const orderId = "MVL" + Math.floor(Math.random() * 1000000);
+                alert("Payment Successful!\n\nOrder ID: " + orderId);
+                cart = [];
+                updateCart();
+            });
+        });
+
+        // RUN ACTIVE HOOKS ON INITIAL LOAD
+        updateCart();
+        updateWishlist();
+    </script>
+</body>
+
+</html>
